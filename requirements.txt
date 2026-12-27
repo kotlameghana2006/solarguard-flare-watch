@@ -1,0 +1,9 @@
+numpy
+pandas
+pyarrow
+astropy
+scikit-learn
+joblib
+sunpy[net]
+streamlit
+altair

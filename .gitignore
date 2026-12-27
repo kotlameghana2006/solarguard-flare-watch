@@ -1,0 +1,5 @@
+venv/
+data/solexs/
+data/hel1os/
+data/goes_cache/
+__pycache__/
