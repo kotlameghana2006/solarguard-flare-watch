@@ -11,6 +11,25 @@ short-term forecasting (ISRO problem statement 15). It is **not** an official wa
 - **Live monitor:** NOAA GOES soft X-rays (not Aditya-L1, and no ML forecast)
 - **Notifications:** phone alerts through ntfy
 
+## Architecture
+```mermaid
+flowchart TD
+    A[Aditya-L1 Level-1 files<br>SoLEXS and HEL1OS] --> B[load_data.py<br>1-minute light curves]
+    G[NOAA GOES flare report] --> C
+    B --> C[catalog.py<br>detection, catalogue, class estimate]
+    B --> D[model.py<br>30-minute forecast]
+    G --> D
+    C --> E[app.py<br>Streamlit dashboard]
+    D --> E
+    C --> N[notify.py replay<br>phone alerts]
+    D --> N
+    L[NOAA GOES live X-ray feed] --> V[live.py]
+    V --> E
+    V --> M[notify.py live<br>phone alerts]
+```
+
+The replay path uses Aditya-L1 data. The live path uses NOAA GOES only and has no ML forecast.
+
 ## Method
 1. Light curves are averaged to 1-minute values. Data gaps are left empty.
 2. A flare is detected from a sharp rise above the lowest level of the last 20 minutes.
